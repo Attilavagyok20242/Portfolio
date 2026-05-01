@@ -1,0 +1,68 @@
+<section class="hero" id="hero">
+  <div class="hero-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container hero-content">
+    @if (profile) {
+      <div class="hero-badge animate-fade-in-up">
+        <span class="badge-dot"></span>
+        Nyitott új lehetőségekre
+      </div>
+
+      <h1 class="hero-title animate-fade-in-up" style="animation-delay: 0.1s">
+        Szia, <span class="hero-name">{{ profile.name }}</span> vagyok
+      </h1>
+
+      <p class="hero-subtitle animate-fade-in-up" style="animation-delay: 0.2s">
+        {{ profile.title }}
+      </p>
+
+      <p class="hero-description animate-fade-in-up" style="animation-delay: 0.3s">
+        {{ profile.bio }}
+      </p>
+
+      <div class="hero-actions animate-fade-in-up" style="animation-delay: 0.4s">
+        <button class="btn-primary" (click)="scrollToProjects()" id="hero-projects-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+          Projektjeim
+        </button>
+        <button class="btn-outline" (click)="scrollToContact()" id="hero-contact-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Kapcsolat
+        </button>
+      </div>
+
+      <div class="hero-stats animate-fade-in-up" style="animation-delay: 0.5s">
+        <div class="stat">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Projekt</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">8+</span>
+          <span class="stat-label">Technológia</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">2.</span>
+          <span class="stat-label">Évfolyam</span>
+        </div>
+      </div>
+    } @else {
+      <div class="hero-loading">
+        <div class="loading-spinner"></div>
+      </div>
+    }
+  </div>
+</section>

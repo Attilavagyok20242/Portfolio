@@ -1,0 +1,37 @@
+<section class="section" id="skills">
+  <div class="container">
+    <h2 class="section-title">Skillek</h2>
+    <p class="section-subtitle">Technológiák, amelyekkel dolgozom</p>
+
+    <div class="skills-filters">
+      @for (cat of categories; track cat.key) {
+        <button
+          class="filter-btn"
+          [class.active]="activeFilter === cat.key"
+          (click)="setFilter(cat.key)"
+          [id]="'filter-' + cat.key">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <div class="skills-grid">
+      @for (skill of filteredSkills; track skill.id) {
+        <div class="skill-card glass-card">
+          <div class="skill-header">
+            <span class="skill-icon">{{ getSkillIcon(skill.icon) }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <h3 class="skill-name">{{ skill.name }}</h3>
+          <div class="skill-bar">
+            <div
+              class="skill-bar-fill"
+              [style.width.%]="skill.level">
+            </div>
+          </div>
+          <span class="skill-category">{{ skill.category }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

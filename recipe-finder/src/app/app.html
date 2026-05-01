@@ -1,0 +1,104 @@
+<div class="app">
+  <header class="header">
+    <h1 class="app-title">🍳 <span class="gradient-text">Recept Kereső</span></h1>
+    <p class="app-subtitle">Fedezz fel recepteket a világ minden tájáról</p>
+  </header>
+
+  <div class="container">
+    <div class="search-wrapper glass-card animate-in">
+      <div class="search-box">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="search-input" [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()" placeholder="Recept keresése (pl. chicken, pasta, soup...)" id="recipe-search">
+        <button class="random-btn" (click)="loadRandomMeal()" title="Véletlenszerű recept" id="random-btn">🎲</button>
+        <button class="fav-toggle" [class.active]="showFavoritesOnly"
+          (click)="toggleFavoritesView()" title="Kedvencek" id="fav-toggle">
+          {{ showFavoritesOnly ? '❤️' : '🤍' }}
+        </button>
+        <button class="search-btn" (click)="onSearch()" id="search-btn">Keresés</button>
+      </div>
+    </div>
+
+    <div class="categories animate-in" style="animation-delay: 0.1s">
+      @for (cat of categories; track cat.strCategory) {
+        <button class="cat-chip" [class.active]="activeCategory === cat.strCategory"
+          (click)="filterByCategory(cat.strCategory)">
+          {{ cat.strCategory }}
+        </button>
+      }
+    </div>
+
+    @if (isLoading) {
+      <div class="loading"><div class="spinner"></div></div>
+    }
+
+    @if (!isLoading && displayedMeals.length === 0) {
+      <div class="empty animate-in">
+        <span class="empty-icon">🔍</span>
+        <p>Nem található recept. Próbálj más keresőszót!</p>
+      </div>
+    }
+
+    <div class="recipe-grid">
+      @for (meal of displayedMeals; track meal.idMeal; let i = $index) {
+        <div class="recipe-card glass-card animate-in" [style.animation-delay]="(0.1 + i * 0.04) + 's'"
+          (click)="openDetail(meal.idMeal)">
+          <div class="card-img-wrapper">
+            <img [src]="meal.strMealThumb" [alt]="meal.strMeal" class="card-img" loading="lazy">
+            <button class="fav-btn" (click)="toggleFavorite(meal.idMeal, $event)"
+              [id]="'fav-' + meal.idMeal">
+              {{ isFavorite(meal.idMeal) ? '❤️' : '🤍' }}
+            </button>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">{{ meal.strMeal }}</h3>
+            @if (meal.strCategory) {
+              <span class="card-cat">{{ meal.strCategory }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@if (selectedMeal) {
+  <div class="modal-overlay" (click)="closeDetail()">
+    <div class="modal glass-card" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeDetail()" id="modal-close">✕</button>
+      <div class="modal-scroll">
+        <img [src]="selectedMeal.strMealThumb" [alt]="selectedMeal.strMeal" class="modal-img">
+        <div class="modal-body">
+          <div class="modal-header">
+            <h2 class="modal-title">{{ selectedMeal.strMeal }}</h2>
+            <div class="modal-tags">
+              <span class="tag">{{ selectedMeal.strCategory }}</span>
+              <span class="tag">{{ selectedMeal.strArea }}</span>
+            </div>
+          </div>
+
+          <h3 class="modal-section-title">🥘 Hozzávalók</h3>
+          <div class="ingredients-grid">
+            @for (ing of selectedMeal.ingredients; track ing.ingredient) {
+              <div class="ingredient-item">
+                <span class="ing-measure">{{ ing.measure }}</span>
+                <span class="ing-name">{{ ing.ingredient }}</span>
+              </div>
+            }
+          </div>
+
+          <h3 class="modal-section-title">📝 Elkészítés</h3>
+          <p class="instructions">{{ selectedMeal.strInstructions }}</p>
+
+          @if (selectedMeal.strYoutube) {
+            <a [href]="selectedMeal.strYoutube" target="_blank" class="youtube-link" id="youtube-link">
+              ▶️ Videó megtekintése YouTube-on
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

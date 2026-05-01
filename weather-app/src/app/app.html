@@ -1,0 +1,112 @@
+<div class="app">
+  <header class="header">
+    <h1 class="app-title">⛅ <span class="gradient-text">Időjárás</span></h1>
+    <p class="app-subtitle">Keress rá egy városra az aktuális időjárásért</p>
+  </header>
+
+  <div class="container">
+    <div class="search-wrapper glass-card animate-in">
+      <div class="search-box">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          class="search-input"
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()"
+          placeholder="Város neve (pl. Budapest, London, Tokyo...)"
+          id="city-search-input">
+        @if (searchQuery) {
+          <button class="clear-btn" (click)="clearSearch()" id="clear-btn">✕</button>
+        }
+        <button class="search-btn" (click)="onSearch()" [disabled]="isLoading" id="search-btn">
+          @if (isLoading) {
+            <span class="spinner"></span>
+          } @else {
+            Keresés
+          }
+        </button>
+      </div>
+    </div>
+
+    @if (recentSearches.length > 0 && !currentWeather) {
+      <div class="recent animate-in" style="animation-delay: 0.1s">
+        <p class="recent-label">Korábbi keresések:</p>
+        <div class="recent-chips">
+          @for (city of recentSearches; track city) {
+            <button class="chip" (click)="loadWeather(city)">{{ city }}</button>
+          }
+        </div>
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-card glass-card animate-in">
+        <span class="error-icon">😕</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    }
+
+    @if (currentWeather) {
+      <div class="weather-main glass-card animate-in" style="animation-delay: 0.1s">
+        <div class="weather-header">
+          <div>
+            <h2 class="city-name">{{ currentWeather.city }}, {{ currentWeather.country }}</h2>
+            <p class="weather-desc">{{ currentWeather.description }}</p>
+          </div>
+          <span class="weather-icon-big">{{ currentWeather.icon }}</span>
+        </div>
+        <div class="temp-display">
+          <span class="temp-value">{{ currentWeather.temperature }}°C</span>
+          <span class="feels-like">Hőérzet: {{ currentWeather.feelsLike }}°C</span>
+        </div>
+        <div class="weather-details">
+          <div class="detail">
+            <span class="detail-icon">💧</span>
+            <span class="detail-label">Páratartalom</span>
+            <span class="detail-value">{{ currentWeather.humidity }}%</span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon">💨</span>
+            <span class="detail-label">Szél</span>
+            <span class="detail-value">{{ currentWeather.wind }} km/h</span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon">🌡️</span>
+            <span class="detail-label">Légnyomás</span>
+            <span class="detail-value">{{ currentWeather.pressure }} hPa</span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon">👁️</span>
+            <span class="detail-label">Láthatóság</span>
+            <span class="detail-value">{{ currentWeather.visibility }} km</span>
+          </div>
+        </div>
+      </div>
+
+      @if (forecast.length > 0) {
+        <h3 class="forecast-title animate-in" style="animation-delay: 0.2s">5 napos előrejelzés</h3>
+        <div class="forecast-grid">
+          @for (day of forecast; track day.day; let i = $index) {
+            <div class="forecast-card glass-card animate-in" [style.animation-delay]="(0.25 + i * 0.05) + 's'">
+              <span class="fc-day">{{ day.day }}</span>
+              <span class="fc-icon">{{ day.icon }}</span>
+              <span class="fc-temp">{{ day.temperature }}°C</span>
+              <span class="fc-range">{{ day.tempMin }}° / {{ day.tempMax }}°</span>
+              <span class="fc-desc">{{ day.description }}</span>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    @if (!currentWeather && !errorMessage && !isLoading) {
+      <div class="placeholder animate-in" style="animation-delay: 0.15s">
+        <span class="placeholder-icon">🌍</span>
+        <p>Írd be egy város nevét a keresőbe!</p>
+        <p class="placeholder-hint">Elérhető városok: Budapest, Debrecen, Szeged, Dunaújváros, London, Paris, Tokyo és mások...</p>
+      </div>
+    }
+  </div>
+</div>

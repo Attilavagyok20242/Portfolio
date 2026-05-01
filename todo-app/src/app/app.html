@@ -1,0 +1,110 @@
+<div class="app">
+  <header class="header">
+    <h1 class="app-title">✅ <span class="gradient-text">Feladatkezelő</span></h1>
+    <p class="app-subtitle">Rendezd feladataidat kategóriák és prioritások szerint</p>
+  </header>
+
+  <div class="container">
+    <div class="stats-row animate-in">
+      <div class="stat-card glass-card">
+        <span class="stat-num">{{ stats.total }}</span>
+        <span class="stat-label">Összes</span>
+      </div>
+      <div class="stat-card glass-card">
+        <span class="stat-num active-num">{{ stats.active }}</span>
+        <span class="stat-label">Aktív</span>
+      </div>
+      <div class="stat-card glass-card">
+        <span class="stat-num done-num">{{ stats.completed }}</span>
+        <span class="stat-label">Kész</span>
+      </div>
+      <button class="add-btn" (click)="toggleForm()" id="add-todo-btn">
+        @if (isFormOpen) { ✕ Mégse } @else { + Új feladat }
+      </button>
+    </div>
+
+    @if (isFormOpen) {
+      <form class="todo-form glass-card animate-in" [formGroup]="todoForm" (ngSubmit)="onSubmit()" id="todo-form">
+        <h3 class="form-title">{{ editingId ? '✏️ Feladat szerkesztése' : '➕ Új feladat' }}</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label class="form-label">Feladat neve</label>
+            <input type="text" formControlName="title" class="form-input" placeholder="Mit kell csinálni?" id="todo-title">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kategória</label>
+            <select formControlName="category" class="form-input" id="todo-category">
+              <option value="munka">💼 Munka</option>
+              <option value="tanulás">📚 Tanulás</option>
+              <option value="személyes">🏠 Személyes</option>
+              <option value="egyéb">📌 Egyéb</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prioritás</label>
+            <select formControlName="priority" class="form-input" id="todo-priority">
+              <option value="magas">🔴 Magas</option>
+              <option value="közepes">🟡 Közepes</option>
+              <option value="alacsony">🟢 Alacsony</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Határidő</label>
+            <input type="date" formControlName="deadline" class="form-input" id="todo-deadline">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="todo-submit">
+          {{ editingId ? 'Mentés' : 'Hozzáadás' }}
+        </button>
+      </form>
+    }
+
+    <div class="filters animate-in" style="animation-delay: 0.1s">
+      <div class="filter-row">
+        <span class="filter-label">Kategória:</span>
+        @for (cat of categories; track cat.key) {
+          <button class="filter-chip" [class.active]="filterCategory === cat.key"
+                  (click)="filterCategory = cat.key" [id]="'filter-cat-' + cat.key">
+            {{ cat.icon }} {{ cat.label }}
+          </button>
+        }
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Státusz:</span>
+        <button class="filter-chip" [class.active]="filterStatus === 'mind'" (click)="filterStatus = 'mind'">Mind</button>
+        <button class="filter-chip" [class.active]="filterStatus === 'aktív'" (click)="filterStatus = 'aktív'">Aktív</button>
+        <button class="filter-chip" [class.active]="filterStatus === 'kész'" (click)="filterStatus = 'kész'">Kész</button>
+      </div>
+    </div>
+
+    <div class="todo-list">
+      @for (todo of filteredTodos; track todo.id; let i = $index) {
+        <div class="todo-item glass-card animate-in" [class.completed]="todo.completed"
+             [style.animation-delay]="(0.15 + i * 0.04) + 's'"
+             [style.border-left-color]="getPriorityColor(todo.priority)">
+          <button class="check-btn" (click)="toggleComplete(todo.id)" [id]="'check-' + todo.id">
+            @if (todo.completed) { ✅ } @else { ⬜ }
+          </button>
+          <div class="todo-content">
+            <span class="todo-title">{{ todo.title }}</span>
+            <div class="todo-meta">
+              <span class="todo-cat">{{ getCategoryIcon(todo.category) }} {{ todo.category }}</span>
+              <span class="todo-deadline" [class.overdue]="isOverdue(todo.deadline) && !todo.completed">
+                📅 {{ todo.deadline }}
+              </span>
+            </div>
+          </div>
+          <div class="todo-actions">
+            <button class="action-btn edit" (click)="editTodo(todo)" [id]="'edit-' + todo.id">✏️</button>
+            <button class="action-btn delete" (click)="deleteTodo(todo.id)" [id]="'delete-' + todo.id">🗑️</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state animate-in">
+          <span class="empty-icon">🎉</span>
+          <p>Nincs megjeleníthető feladat!</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

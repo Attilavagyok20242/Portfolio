@@ -1,0 +1,82 @@
+{
+  "profile": {
+    "name": "Hetés Attila",
+    "title": "Junior Szoftverfejlesztő",
+    "bio": "Másodéves programtervező informatikus hallgató vagyok a Dunaújvárosi Egyetemen. Szoftverfejlesztő és -tesztelő technikusként végeztem a Szily Kálmán Technikumban. Leginkább a React-et szeretem frontend oldalon, de az Angular-ral is egyre jobban megbarátkozom. Célom, hogy modern, felhasználóbarát webalkalmazásokat építsek.",
+    "avatar": "https://api.dicebear.com/9.x/initials/svg?seed=HA&backgroundColor=6366f1",
+    "location": "Nyáregyháza, Magyarország",
+    "email": "hetes.attila@example.com",
+    "github": "https://github.com/hetesattila",
+    "linkedin": "https://linkedin.com/in/hetesattila"
+  },
+  "skills": [
+    { "id": 1, "name": "React", "level": 80, "icon": "react", "category": "frontend" },
+    { "id": 2, "name": "Angular", "level": 60, "icon": "angular", "category": "frontend" },
+    { "id": 3, "name": "TypeScript", "level": 70, "icon": "typescript", "category": "frontend" },
+    { "id": 4, "name": "HTML & CSS", "level": 85, "icon": "html", "category": "frontend" },
+    { "id": 5, "name": "JavaScript", "level": 80, "icon": "javascript", "category": "frontend" },
+    { "id": 6, "name": "Node.js", "level": 60, "icon": "nodejs", "category": "backend" },
+    { "id": 7, "name": "Express", "level": 55, "icon": "express", "category": "backend" },
+    { "id": 8, "name": "Git", "level": 65, "icon": "git", "category": "tools" },
+    { "id": 9, "name": "SQL", "level": 50, "icon": "database", "category": "backend" },
+    { "id": 10, "name": "Szoftvertesztelés", "level": 70, "icon": "testing", "category": "tools" }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Időjárás Alkalmazás",
+      "description": "Valós idejű időjárás-előrejelző alkalmazás Angular-ban. Keresés városok szerint, aktuális időjárás és 5 napos előrejelzés megjelenítése modern glassmorphism kártya layoutban.",
+      "technologies": ["Angular 19", "TypeScript", "HttpClient", "CSS3"],
+      "image": "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop",
+      "github": "https://github.com/hetesattila/weather-app",
+      "live": "https://weather-app-demo.vercel.app",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Feladatkezelő (ToDo)",
+      "description": "Teendőlista alkalmazás Angular-ban. Kategóriák, prioritások és határidők kezelése. Reactive Forms validációval, szűrés és localStorage perzisztencia.",
+      "technologies": ["Angular 19", "TypeScript", "Reactive Forms", "CSS3"],
+      "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=400&fit=crop",
+      "github": "https://github.com/hetesattila/todo-app",
+      "live": "https://todo-app-demo.vercel.app",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Portfólió Weboldal",
+      "description": "Ez a weboldal! Személyes portfólió Angular 19 frontenddel és Node.js/Express backenddel. Responsive dizájn, dark mode, smooth animációk.",
+      "technologies": ["Angular 19", "TypeScript", "Express", "CSS3"],
+      "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop",
+      "github": "https://github.com/hetesattila/portfolio",
+      "live": "#",
+      "featured": false
+    },
+    {
+      "id": 4,
+      "title": "Recept Kereső",
+      "description": "Receptkereső webalkalmazás Angular-ban. TheMealDB API integrációval, szűrés kategóriák szerint, kedvencek mentése localStorage-ban, részletes recept nézet.",
+      "technologies": ["Angular 19", "TypeScript", "RxJS", "CSS3"],
+      "image": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&h=400&fit=crop",
+      "github": "https://github.com/hetesattila/recipe-finder",
+      "live": "https://recipe-finder-demo.vercel.app",
+      "featured": true
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Dunaújvárosi Egyetem",
+      "degree": "Programtervező informatikus BSc",
+      "year": "2024 - 2028 (másodéves)",
+      "description": "Szoftverfejlesztés, webfejlesztés, adatbáziskezelés"
+    },
+    {
+      "id": 2,
+      "institution": "Szily Kálmán Technikum és Kollégium",
+      "degree": "Szoftverfejlesztő és -tesztelő technikus",
+      "year": "2018 - 2023",
+      "description": "Szoftverfejlesztés, tesztelés, programozási alapok"
+    }
+  ]
+}

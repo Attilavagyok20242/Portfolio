@@ -1,0 +1,28 @@
+<nav class="navbar" [class.scrolled]="isScrolled" id="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" (click)="scrollTo('hero')">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">HA</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <ul class="nav-links" [class.active]="isMobileMenuOpen">
+      @for (link of navLinks; track link.target) {
+        <li>
+          <a class="nav-link" (click)="scrollTo(link.target)">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <button
+      class="hamburger"
+      [class.active]="isMobileMenuOpen"
+      (click)="toggleMobileMenu()"
+      aria-label="Menü megnyitása"
+      id="hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
